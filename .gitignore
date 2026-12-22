@@ -1,0 +1,49 @@
+﻿# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Cache and temporary files
+cache/
+temp/
+*.tmp
+*.log
+
+# Model weights and checkpoints
+backups/
+checkpoint-backup-*/
+full-continuation/
+pilot/base/
+pilot/runs/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+
+# Datasets and evaluation artifacts
+pilot/data/
+evaluation/data/
+evaluation/results/
+test_dataset/
+*.csv
+*.jsonl
+*.parquet
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+credentials.json
+token.json
+
+# Operating system and IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

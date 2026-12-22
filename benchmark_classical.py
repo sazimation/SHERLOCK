@@ -1,0 +1,75 @@
+"""Cipher-only baselines using SHERLOCK V6's unchanged language score."""
+import argparse, json, random, math, time, hashlib, re, string
+from collections import Counter, defaultdict
+from pathlib import Path
+from concurrent.futures import ProcessPoolExecutor
+from sherlock_optimizer import word_score, language_model
+from sherlock_linguistic import decode
+from replay_sherlock_v5 import metrics
+ABC=string.ascii_uppercase
+FREQ='ETAOINSHRDLCUMWFGYPBVKJXQZ'
+def solve(cipher,seed,steps,restarts):
+    rng=random.Random(seed)
+    tokens=Counter(re.findall('[A-Z]+',cipher.upper()))
+    counts=Counter(''.join(re.findall('[A-Z]+',cipher.upper())))
+    order=sorted(ABC,key=lambda c:(-counts[c],c))
+    initial=dict(zip(order,FREQ))
+    index={c:set(w for w in tokens if c in w) for c in ABC}
+    def output(inv):return decode(cipher,{p:c for c,p in inv.items()})
+    def search(anneal):
+        best_score=-math.inf; best=None; evaluations=0
+        for restart in range(restarts):
+            m=initial.copy() if restart==0 else dict(zip(ABC,rng.sample(list(ABC),26)))
+            def score(w):return tokens[w]*word_score(''.join(m[c] for c in w))
+            scores={w:score(w) for w in tokens}; total=sum(scores.values())
+            if total>best_score:best_score,best=total,m.copy()
+            for i in range(steps):
+                a,b=rng.sample(ABC,2); affected=index[a]|index[b]
+                if not affected:continue
+                m[a],m[b]=m[b],m[a]
+                new={w:score(w) for w in sorted(affected)}; delta=sum(new[w]-scores[w] for w in new); evaluations+=1
+                temp=max(.05, max(2.,math.sqrt(sum(tokens.values())))*(.05/max(2.,math.sqrt(sum(tokens.values()))))**(i/max(1,steps-1)))
+                if delta>0 or (anneal and rng.random()<math.exp(min(0,delta/temp))):
+                    scores.update(new);total+=delta
+                    if total>best_score:best_score,best=total,m.copy()
+                else:m[a],m[b]=m[b],m[a]
+        return output(best),evaluations
+    t=time.perf_counter(); freq=output(initial); ft=time.perf_counter()-t
+    t=time.perf_counter(); hill,h=search(False); ht=time.perf_counter()-t
+    t=time.perf_counter(); anneal,a=search(True); at=time.perf_counter()-t
+    return dict(frequency=(freq,ft,0),hill=(hill,ht,h),annealing=(anneal,at,a))
+def worker(task):
+    r,seed,steps,restarts=task
+    results=solve(r['ciphertext'],seed,steps,restarts)
+    return dict(source_index=r['source_index'],length=len(r['reference']),methods={k:dict(prediction=p,seconds=t,evaluations=e,metrics=metrics(r['reference'],p)) for k,(p,t,e) in results.items()})
+def read(p):return [json.loads(l) for l in Path(p).read_text(encoding='utf8').splitlines() if l.strip()]
+def agg(ms):return dict(macro_letter=sum(m['letter_accuracy'] for m in ms)/len(ms),micro_letter=1-sum(m['letter_errors'] for m in ms)/max(1,sum(m['reference_letters'] for m in ms)),word=sum(m['word_accuracy'] for m in ms)/len(ms),exact=sum(m['exact'] for m in ms)/len(ms))
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--input',default='evaluation/results/full-benchmark-v4-fp32.jsonl');p.add_argument('--v6',default='evaluation/results/replay-v6.jsonl');p.add_argument('--name',default='classical-smoke');p.add_argument('--limit',type=int,default=20);p.add_argument('--steps',type=int,default=2000);p.add_argument('--restarts',type=int,default=3);p.add_argument('--workers',type=int,default=4);p.add_argument('--seed',type=int,default=299);a=p.parse_args()
+    if min(a.steps,a.restarts,a.workers)<1 or a.limit<0: p.error('invalid budget')
+    rows=read(a.input); v6=read(a.v6); lookup={r['source_index']:r for r in v6}
+    if len(lookup)!=len(v6) or len({r['source_index'] for r in rows})!=len(rows) or set(lookup)!={r['source_index'] for r in rows}:raise ValueError('sample mismatch')
+    if a.limit and a.limit<len(rows):
+        ordered=sorted(rows,key=lambda r:(len(r['reference']),r['source_index']));rows=[ordered[(2*i+1)*len(ordered)//(2*a.limit)] for i in range(a.limit)]
+    for r in rows:
+        b=lookup[r['source_index']]
+        if decode(r['ciphertext'],b['mapping'])!=b['optimized'] or metrics(r['reference'],b['optimized'])!=b['metrics']:raise ValueError('V6 mismatch')
+    out=Path('evaluation/results')/(a.name+'.jsonl');out.parent.mkdir(parents=True,exist_ok=True)
+    meta=vars(a)|{'sample_ids':[r['source_index'] for r in rows],'input_sha256':hashlib.sha256(Path(a.input).read_bytes()).hexdigest(),'v6_sha256':hashlib.sha256(Path(a.v6).read_bytes()).hexdigest(),'scorer_sha256':hashlib.sha256(Path(__file__).with_name('sherlock_optimizer.py').read_bytes()).hexdigest()}
+    if out.exists():raise FileExistsError(out)
+    out.with_suffix('.manifest.json').write_text(json.dumps(meta,indent=2));start=time.perf_counter();results=[]
+    tasks=((r,a.seed+i,a.steps,a.restarts) for i,r in enumerate(rows))
+    with out.open('x',encoding='utf8') as f, ProcessPoolExecutor(max_workers=a.workers,initializer=language_model) as pool:
+        for i,r in enumerate(pool.map(worker,tasks),1):
+            results.append(r);f.write(json.dumps(r,ensure_ascii=False)+'\n');f.flush()
+            if i%10==0 or i==len(rows):print(f'{i}/{len(rows)} | {time.perf_counter()-start:.1f}s',flush=True)
+    def report(rs):
+        result={'samples':len(rs),'v6':agg([lookup[r['source_index']]['metrics'] for r in rs])}
+        for k in ('frequency','hill','annealing'):
+            result[k]=agg([r['methods'][k]['metrics'] for r in rs])|{'mean_seconds':sum(r['methods'][k]['seconds'] for r in rs)/len(rs),'evaluations':sum(r['methods'][k]['evaluations'] for r in rs)}
+        return result
+    groups=defaultdict(list)
+    for r in results:groups[next((str(b) for b in (25,50,100,250,500,1000,2000,5000,10000) if r['length']<=b),'10000+')].append(r)
+    summary={'overall':report(results),'by_length':{k:report(v) for k,v in groups.items()},'wall_seconds':time.perf_counter()-start,'timing_note':'Per-method worker wall time excludes scorer initialization; parallel CPU contention affects timing.'}
+    out.with_suffix('.summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary,indent=2))
+if __name__=='__main__':main()

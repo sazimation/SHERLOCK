@@ -1,0 +1,11 @@
+{
+  "raw": 718418,
+  "prior_or_duplicate": 118960,
+  "holdout": 2000,
+  "invalid": 0,
+  "remaining": 597458,
+  "best_step": 43250,
+  "last_logged_step": 43763,
+  "prior_assumed": 96500,
+  "best_validation_loss": 0.148985126754269
+}

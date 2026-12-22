@@ -1,0 +1,279 @@
+"""Local SHERLOCK encryption and inference workbench."""
+import os
+from pathlib import Path
+import html
+import string
+import re
+import time
+from collections import Counter
+import streamlit as st
+from rapidfuzz.distance import Levenshtein
+
+ROOT = Path(__file__).resolve().parent
+os.environ.setdefault('HF_HOME', str(ROOT/'cache'/'huggingface'))
+ABC = string.ascii_uppercase
+REV = '68377bdc18a2ffec8a0533fef03b1c513a4dd49d'
+
+def split_passage(text, limit):
+    """Pack whole sentences up to a soft target; never split a sentence."""
+    sentences=[]
+    pos=0
+    for match in re.finditer(r'[.!?]+[\"\'”’»)]*(?=\s|$)', text):
+        end=match.end()
+        lo=pos
+        while lo<end and text[lo].isspace(): lo+=1
+        if lo<end: sentences.append((lo,end))
+        pos=end
+    lo=pos
+    while lo<len(text) and text[lo].isspace(): lo+=1
+    end=len(text.rstrip())
+    if lo<end: sentences.append((lo,end))
+    chunks=[]
+    for lo,hi in sentences:
+        if chunks and hi-chunks[-1][0]<=limit:
+            start=chunks[-1][0]
+            chunks[-1]=(start,hi,text[start:hi])
+        else: chunks.append((lo,hi,text[lo:hi]))
+    return chunks
+
+def infer_mapping(cipher, records):
+    """Vote from aligned ciphertext/prediction only; never use reference or key."""
+    votes = {c: Counter() for c in ABC}
+    for lo, hi, pred in records:
+        a, b = cipher[lo:hi].upper(), pred.upper()
+        # Match structural positions, not literal encrypted letters.
+        mask = lambda t: ''.join('A' if c in ABC else c for c in t)
+        for op in Levenshtein.opcodes(mask(a), mask(b)):
+            if op.tag != 'equal':
+                continue
+            for x, y in zip(a[op.src_start:op.src_end], b[op.dest_start:op.dest_end]):
+                if x in ABC and y in ABC:
+                    votes[x][y] += 1
+    return votes
+
+def unique_mapping(forward):
+    # Hungarian minimum-cost assignment, with zero-evidence assignments left unknown.
+    n=len(ABC); cost=[[-forward[p][c] for c in ABC] for p in ABC]
+    u=[0]*(n+1); v=[0]*(n+1); match=[0]*(n+1); way=[0]*(n+1)
+    for i in range(1,n+1):
+        match[0]=i; j0=0; dist=[float('inf')]*(n+1); used=[False]*(n+1)
+        while True:
+            used[j0]=True; i0=match[j0]; delta=float('inf'); j1=0
+            for j in range(1,n+1):
+                if not used[j]:
+                    cur=cost[i0-1][j-1]-u[i0]-v[j]
+                    if cur<dist[j]: dist[j]=cur; way[j]=j0
+                    if dist[j]<delta: delta=dist[j]; j1=j
+            for j in range(n+1):
+                if used[j]: u[match[j]]+=delta; v[j]-=delta
+                else: dist[j]-=delta
+            j0=j1
+            if match[j0]==0: break
+        while j0:
+            j1=way[j0]; match[j0]=match[j1]; j0=j1
+    result={p:'?' for p in ABC}
+    for j in range(1,n+1):
+        p,c=ABC[match[j]-1],ABC[j-1]
+        if forward[p][c]: result[p]=c
+    return result
+
+def mapping_output(cipher, records, inferred, chosen):
+    # Preserve neural text; only apply uniquely assigned, explicitly edited mappings.
+    counts = Counter(c for c in chosen.values() if c in ABC)
+    corrections = {c:p for p,c in chosen.items()
+                   if c in ABC and counts[c]==1 and inferred[p]!=c}
+    # A conflict resolved by editing another cell can also establish a mapping.
+    old_counts = Counter(c for c in inferred.values() if c in ABC)
+    corrections.update({c:p for p,c in chosen.items()
+                        if c in ABC and counts[c]==1 and old_counts[c]>1})
+    parts=[]; previous=0
+    mask=lambda t: ''.join('A' if c.upper() in ABC else c for c in t)
+    for lo,hi,pred in records:
+        a=cipher[lo:hi]; out=list(pred)
+        for op in Levenshtein.opcodes(mask(a),mask(pred)):
+            if op.tag=='equal':
+                for i,j in zip(range(op.src_start,op.src_end),range(op.dest_start,op.dest_end)):
+                    c=a[i].upper()
+                    if c in corrections and pred[j].upper() in ABC:
+                        out[j]=corrections[c] if pred[j].isupper() else corrections[c].lower()
+        parts.extend([cipher[previous:lo], ''.join(out)])
+        previous=hi
+    parts.append(cipher[previous:])
+    return ''.join(parts)
+
+def aligned_grid(cipher, records, width=80):
+    """Align structural positions; show gaps without changing either text."""
+    mask=lambda t: ''.join('A' if c.upper() in ABC else c for c in t)
+    blocks=[]
+    for lo,hi,pred in records:
+        a=cipher[lo:hi]; pairs=[]
+        for op in Levenshtein.opcodes(mask(a),mask(pred)):
+            x=a[op.src_start:op.src_end]; y=pred[op.dest_start:op.dest_end]
+            for i in range(max(len(x),len(y))):
+                pairs.append((x[i] if i<len(x) else None,y[i] if i<len(y) else None))
+        for start in range(0,len(pairs),width):
+            block=pairs[start:start+width]
+            def cell(c):
+                return '<td>'+('·' if c is None else '↵' if c=='\n' else '&nbsp;' if c.isspace() else html.escape(c))+'</td>'
+            blocks.append('<table class="pairgrid"><tr><th>Cipher</th>'+''.join(cell(x) for x,y in block)+'</tr><tr><th>Prediction</th>'+''.join(cell(y) for x,y in block)+'</tr></table>')
+    return '<div class="pairwrap">'+''.join(blocks)+'</div>'
+
+
+def evidence_text(counter):
+    total=sum(counter.values())
+    return ', '.join(f'{c}: {n} ({n/total:.1%})' for c,n in counter.most_common()) if total else 'No evidence'
+
+@st.cache_resource(show_spinner=False, max_entries=1)
+def load_model(adapter, device, version):
+    import torch
+    from peft import PeftModel
+    from transformers import AutoModelForSeq2SeqLM, ByT5Tokenizer
+    local = ROOT/'pilot'/'base'
+    base = str(local) if (local/'pytorch_model.bin').exists() else 'google/byt5-small'
+    model = AutoModelForSeq2SeqLM.from_pretrained(base, revision=REV, use_kernels=False)
+    model = PeftModel.from_pretrained(model, adapter).to(device).eval()
+    return model, ByT5Tokenizer()
+
+st.set_page_config(page_title='SHERLOCK | Cipher Lab', layout='wide', initial_sidebar_state='collapsed')
+st.markdown('''<style>.alignment{overflow-x:auto; padding:16px; border:1px solid #7775; border-radius:8px; font:16px/1.8 monospace; white-space:pre; tab-size:4}.bad{color:#ff5050;background:#ff505022;font-weight:bold}</style>''',unsafe_allow_html=True)
+st.title('SHERLOCK | Cipher Lab')
+st.caption('Keyless neural decipherment • Inferred alphabet • Manual correction')
+with st.sidebar:
+    st.header('Model settings')
+    adapter = st.text_input('Adapter directory', str(ROOT/'full-continuation'/'best'))
+    device = st.selectbox('Inference device', ['cpu','cuda'], help='CPU avoids competing with ongoing GPU training.')
+    chunk_size = st.number_input('Target characters per chunk (whole sentences)', min_value=40,max_value=1000,value=150,step=10)
+    st.caption('Long sentences remain intact even when they exceed the target. Sentence boundaries are punctuation-based.')
+    limit = st.number_input('Minimum output token budget per chunk', min_value=32,max_value=4096,value=192,step=16)
+    if st.button('Reload latest best model'):
+        load_model.clear()
+        st.success('Model cache cleared. Next inference loads the latest adapter.')
+    st.caption('Greedy generation, matching the original demo. No key is passed to the model.')
+
+prediction_tab, map_tab = st.tabs(['Decipherment', 'Edit & fix'])
+with prediction_tab:
+    st.header('Keyless decipherment')
+    cipher_input=st.text_area('Paste ciphertext',height=150,key='cipher_input')
+    st.caption(f'{len(cipher_input):,} characters · {len(split_passage(cipher_input,int(chunk_size))):,} chunks')
+    if any(hi-lo>int(chunk_size) for lo,hi,_ in split_passage(cipher_input,int(chunk_size))):
+        st.warning('Some sentences exceed the chunk target and will be processed whole. Very long sentences may require more memory.')
+    if st.button('Run decipherment',type='primary'):
+        if not cipher_input.strip():
+            st.warning('Enter ciphertext first.')
+        else:
+            try:
+                import torch
+                import time
+                p=Path(adapter).expanduser().resolve()
+                if not (p/'adapter_config.json').is_file():
+                    raise FileNotFoundError(f'Adapter not found: {p}')
+                if device=='cuda' and not torch.cuda.is_available():
+                    raise RuntimeError('CUDA is not available.')
+                version=tuple((f.name,f.stat().st_mtime_ns) for f in sorted(p.glob('adapter*')))
+                with st.spinner('Loading model and deciphering...'):
+                    model,tok=load_model(str(p),device,version)
+                    start=time.perf_counter()
+                    chunks=split_passage(cipher_input,int(chunk_size))
+                    progress=st.progress(0.0)
+                    status=st.empty()
+                    parts=[]; records=[]; previous=0; capped=0
+                    with torch.inference_mode():
+                        for i,(lo,hi,chunk) in enumerate(chunks,1):
+                            inputs=tok(chunk,return_tensors='pt').to(device)
+                            cap=max(int(limit),int(inputs['input_ids'].shape[-1])+24)
+                            output=model.generate(**inputs,max_new_tokens=cap)
+                            pred=tok.decode(output[0],skip_special_tokens=True)
+                            capped+=int(len(output[0])-1>=cap)
+                            parts.extend([cipher_input[previous:lo],pred]); previous=hi
+                            records.append((lo,hi,pred))
+                            elapsed=time.perf_counter()-start
+                            progress.progress(i/len(chunks))
+                            status.caption(f'Chunk {i:,}/{len(chunks):,} | {elapsed:.1f}s elapsed | ETA {elapsed/i*(len(chunks)-i):.1f}s')
+                    parts.append(cipher_input[previous:])
+                    prediction=''.join(parts)
+                    elapsed=time.perf_counter()-start
+                st.session_state['result']=(cipher_input,prediction,elapsed,capped,records)
+                st.session_state['mapping_run']=st.session_state.get('mapping_run',0)+1
+                st.session_state['mapping_reset']=0
+            except Exception as e:
+                st.exception(e)
+if 'result' in st.session_state:
+    used,pred,elapsed,capped,records=st.session_state['result']
+    with prediction_tab:
+        st.code(pred,language=None,wrap_lines=True)
+        st.caption(f'Generation time: {elapsed:.2f}s (excluding model loading)')
+        if capped: st.warning(f'{capped} chunks reached the output token limit; output may be truncated.')
+        st.download_button('Export prediction',pred,'prediction.txt')
+        if used!=cipher_input: st.warning('Showing the previous inference result. Run decipherment again to refresh.')
+    with map_tab:
+        st.subheader('Edit inferred encryption alphabet (English → cipher)')
+        votes=infer_mapping(used,records)
+        # Invert evidence, not a potentially non-bijective winning mapping.
+        forward={p:Counter({c:votes[c][p] for c in ABC if votes[c][p]}) for p in ABC}
+        inferred=unique_mapping(forward)
+        if st.button('Reset edits to model mapping'):
+            st.session_state['mapping_reset']=st.session_state.get('mapping_reset',0)+1
+        epoch=f"{st.session_state.get('mapping_run',0)}_{st.session_state.get('mapping_reset',0)}"
+        st.caption('Edit the bottom row directly. Model row uses a globally optimized one-to-one mapping. Red cells indicate duplicate assignments within that row only. ? means unknown. Press Enter or leave a cell to apply an edit.')
+        keys={p:f'edit_{epoch}_{p}' for p in ABC}
+        for p in ABC:
+            if keys[p] not in st.session_state: st.session_state[keys[p]]=inferred[p]
+        chosen={p:(st.session_state[keys[p]].strip().upper() or '?') for p in ABC}
+        chosen={p:c if c in ABC and len(c)==1 else '?' for p,c in chosen.items()}
+        counts=Counter(c for c in chosen.values() if c!='?')
+        raw_counts=Counter(c for c in inferred.values() if c!='?')
+        st.markdown("""<style>
+        .st-key-alphabet_grid [data-testid="stHorizontalBlock"] {gap:2px; flex-wrap:nowrap;}
+        .st-key-alphabet_grid [data-testid="stColumn"] {min-width:0;}
+        .st-key-alphabet_grid [data-testid="stVerticalBlock"] {gap:4px !important;}
+        .st-key-alphabet_grid [data-testid="stMarkdownContainer"] {min-height:36px !important; overflow:visible !important;}
+        .st-key-alphabet_grid [data-testid="stMarkdown"] {min-height:36px !important;}
+        .st-key-alphabet_grid [data-testid="stTextInput"] {margin:0 !important; min-height:36px !important;}
+        .st-key-alphabet_grid [data-testid="stWidgetLabel"] {display:none !important;}
+        .st-key-alphabet_grid input {padding:2px !important; text-align:center; font: bold 13px monospace; min-width:0;}
+        .st-key-alphabet_grid [data-baseweb="input"] {height:36px !important; min-height:36px !important; border-radius:2px;}
+        .mapcell {box-sizing:border-box; height:36px; min-height:36px; display:flex; align-items:center; justify-content:center; border:1px solid #8885; font:bold 13px monospace; border-radius:2px;}
+        .maplabel {box-sizing:border-box; height:36px; min-height:36px; display:flex; align-items:center; font-size:12px; font-weight:600;}
+        .mapconflict {color:#ff5050; background:#ff505025; border-color:#ff5050;}
+        </style>""",unsafe_allow_html=True)
+        with st.container(key='alphabet_grid'):
+            cols=st.columns([1.8]+[1]*26,gap=None)
+            with cols[0]:
+                for label in ['English','Model','Your edit']:
+                    st.markdown(f'<div class="maplabel">{label}</div>',unsafe_allow_html=True)
+            for p,col in zip(ABC,cols[1:]):
+                c=inferred[p]
+                conflict=c!='?' and raw_counts[c]>1
+                duplicate=chosen[p]!='?' and counts[chosen[p]]>1
+                evidence=evidence_text(forward[p])
+                with col:
+                    st.markdown(f'<div class="mapcell">{p}</div>',unsafe_allow_html=True)
+                    st.markdown(f'<div class="mapcell {"mapconflict" if conflict else ""}" title="{html.escape(evidence,quote=True)}">{c}</div>',unsafe_allow_html=True)
+                    st.text_input(f'Cipher for {p}',key=keys[p],max_chars=1,label_visibility='collapsed')
+                    if duplicate:
+                        st.html(f'<style>.st-key-{keys[p]} input {{color:#ff5050 !important; background:#ff505025 !important;}} .st-key-{keys[p]} [data-baseweb="input"] {{border:1px solid #ff5050 !important;}}</style>')
+        with st.expander('Detailed model mapping evidence'):
+            st.caption('Percentages are the share of aligned occurrences of each predicted English letter associated with each cipher letter, not model confidence or accuracy.')
+            st.dataframe([{'English':p,'Model':inferred[p],'Evidence':evidence_text(forward[p]),'Assigned agreement':f'{forward[p][inferred[p]]/sum(forward[p].values()):.1%}' if inferred[p]!='?' and forward[p] else '—'} for p in ABC],hide_index=True,use_container_width=True)
+        duplicates=[c for c,n in counts.items() if n>1]
+        if duplicates: st.error('Duplicate ciphertext assignments: '+', '.join(duplicates)+'. Each cipher letter must map to only one English letter.')
+        corrected={c:p for p,c in chosen.items() if c!='?' and counts[c]==1}
+        unknown=[c for c in ABC if c in used.upper() and c not in corrected]
+        if unknown: st.caption('Unresolved ciphertext letters: '+', '.join(unknown)+'. Original neural predictions are retained for these letters.')
+        st.subheader('Ciphertext / raw prediction alignment')
+        st.caption('Read each column vertically to identify which cipher letter produced which English letter. Blank cells preserve spaces; · indicates an alignment gap. Rows wrap in blocks of 60 characters.')
+        st.markdown("""<style>
+        .pairwrap {overflow-x:auto; max-width:100%;}
+        .pairgrid {border-collapse:collapse; table-layout:fixed; margin:0 0 12px; width:auto !important; font:13px monospace;}
+        .pairgrid td,.pairgrid th {border:1px solid #8885; padding:0 !important; height:28px; min-width:20px; width:20px; text-align:center;}
+        .pairgrid th {min-width:90px; width:90px; text-align:left; padding-left:5px !important;}
+        </style>""",unsafe_allow_html=True)
+        st.markdown(aligned_grid(used,records,60),unsafe_allow_html=True)
+        st.subheader('Model + user output')
+        st.caption('Starts with the original model prediction and updates as you edit the alphabet.')
+        assisted=mapping_output(used,records,inferred,chosen)
+        st.code(assisted,language=None,wrap_lines=True)
+        st.download_button('Export assisted plaintext',assisted,'assisted_plaintext.txt')
+        st.caption('Only unique corrected mappings are applied to aligned ciphertext positions. All other text retains the raw neural prediction. Unaligned positions are left unchanged. Structural alignment can be ambiguous when letters are missing or added.')
+else:
+    with map_tab: st.info('Run decipherment in the Prediction tab first.')
