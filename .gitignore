@@ -1,4 +1,4 @@
-﻿# Python environment
+# Python environment
 .venv/
 venv/
 __pycache__/
@@ -28,7 +28,7 @@ pilot/data/
 evaluation/data/
 evaluation/results/
 test_dataset/
-*.csv
+
 *.jsonl
 *.parquet
 
