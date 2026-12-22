@@ -1,40 +1,53 @@
 # SHERLOCK
 
-A hybrid neural-statistical cryptanalysis system for
-keyless monoalphabetic substitution cipher decipherment.
+**Parameter-Efficient Neural Decipherment of Classical Ciphertext**
+
+SHERLOCK is a hybrid neural-statistical cryptanalysis system designed to recover English plaintext from monoalphabetic substitution ciphers without prior knowledge of the encryption key. Inspired by ALICE, it combines parameter-efficient language model adaptation with constrained statistical and linguistic optimization.
 
 ## Architecture
 
-- ByT5-small with LoRA fine-tuning
-- Hungarian algorithm for substitution mapping
-- Dictionary-guided linguistic reconstruction
-- Character-trigram and word-frequency optimization
-- Classical cryptanalysis baselines
-- Interactive Streamlit interface
+- **Neural backbone:** ByT5-small with LoRA fine-tuning
+- **Mapping:** Hungarian algorithm for bijective substitution
+- **Refinement:** Dictionary-guided linguistic reconstruction
+- **Optimization:** Character-trigram and word-frequency scoring
+- **Evaluation:** Classical cryptanalysis baselines
+- **Interface:** Interactive Streamlit application
 
-## Research Status
+## Development Benchmark (V6)
 
-- Institution: North South University
-- Course: CSE299
-- Status: Active development
-- Current engine: V6
+Evaluated on 2,700 samples.
 
-## Development Benchmark
+| Metric | Performance |
+|---|---:|
+| Micro Letter Accuracy | 99.7988% |
+| Macro Letter Accuracy | 96.3458% |
+| Word Accuracy | 92.1575% |
+| Exact Recovery | 72.1481% |
 
-- Samples: 2,700
-- Micro letter accuracy: 99.7988%
-- Macro letter accuracy: 96.3458%
-- Word accuracy: 92.1575%
-- Exact recovery: 72.1481%
+*Development benchmark results. Independent final evaluation is pending.*
 
-These are development benchmark results.
-Independent final evaluation is pending.
+## Technology Stack
 
-## Storage
+Python · PyTorch · Transformers · PEFT · SciPy · NumPy · Pandas · Streamlit · Hugging Face
 
-Model weights, datasets, training checkpoints and
-evaluation outputs are maintained separately from Git.
+## Research Information
+
+- **Institution:** North South University
+- **Course:** CSE299.8 | Fall 2026
+- **Faculty:** Intisar Tahmid Naheen (ITN)
+- **Team:** 221B_Baker_Street
+- **Status:** Active Development
+
+### Contributors
+
+- Sazim Rahman Siam
+- Afrin Haiat Epshita
+- Salman Talukder
+
+## Research Foundation
+
+Inspired by [ALICE: An Interpretable Neural Architecture for Generalization in Substitution Ciphers](https://arxiv.org/abs/2509.07282).
 
 ## License
 
-Not yet assigned. Private research repository.
+Private academic research repository. License pending.
