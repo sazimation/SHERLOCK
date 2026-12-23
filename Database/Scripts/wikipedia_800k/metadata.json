@@ -1,0 +1,157 @@
+{
+  "dataset": "wikimedia/wikipedia",
+  "configuration": "20231101.en",
+  "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+  "streaming": true,
+  "selection": "Shard 10 onward; exclude every article ID from both previous downloads.",
+  "intended_use": "Unfiltered sentence candidates: no grammar, vocabulary, length, number, quotation, or symbol restrictions. Structural extraction and duplicate exclusion only.",
+  "prior_articles_excluded": 82000,
+  "prior_sentences_excluded": 224127,
+  "attribution": "Wikipedia contributors; article IDs, titles, URLs, histories and global line ranges in articles.jsonl.",
+  "licenses_reported_by_dataset": [
+    "CC-BY-SA-3.0",
+    "GFDL"
+  ],
+  "license_note": "Pinned dataset card labels; consult article terms/history. Retain attribution with derived material.",
+  "license_urls": [
+    "https://creativecommons.org/licenses/by-sa/3.0/",
+    "https://www.gnu.org/licenses/fdl-1.3.html"
+  ],
+  "dataset_card": "https://huggingface.co/datasets/wikimedia/wikipedia/blob/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/README.md",
+  "inputs": [
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/Gatsby_encrypted.csv",
+      "sha256": "290c5e8e1742579e983efbc0b3ba7d274c5d4ded7f3ca5a5f3864ebfb36612d1",
+      "size_bytes": 485762
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/ben_franklin_encrypted.csv",
+      "sha256": "8b6af17820898d34a8707baabf91addbea0b843cefd9206384a0ab717281bec2",
+      "size_bytes": 712544
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/call_of_the_wild.csv",
+      "sha256": "0015dfa7f54b0e24639d97aaa30b63d065a8fa8005b0ec9b197c304c9bcf7dbf",
+      "size_bytes": 361959
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/dataset1.csv",
+      "sha256": "9d1d7bab291fb6242bc2624ffd2026243164065086f6901cd3c2df8946affe17",
+      "size_bytes": 5956834
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/dataset2.csv",
+      "sha256": "6d920aa3f6f59cab301bec8015cdd03adbec3c2db25c6cec3d2b665b4520d2a4",
+      "size_bytes": 9055856
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/dataset3.csv",
+      "sha256": "50b1d4a136a367d70c3661dad5589188bf65234c64399a799d97eaba358b0b28",
+      "size_bytes": 27349637
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/fang_encrypted.csv",
+      "sha256": "59b9ef22e99db005dc9a400eca36ab8840e23c72ad4cdeecb4c5c7f60034aa65",
+      "size_bytes": 822091
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/iron_heel_encrypted.csv",
+      "sha256": "05150bfd379e5dae879016250fdc78a7e92dd5ece4a44bad4861da0206d83359",
+      "size_bytes": 963891
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/seawolf_encrypted.csv",
+      "sha256": "428ae650ac75912a71d77fcef533abe343813af7229c23fb38bbb67eade74cfb",
+      "size_bytes": 1178284
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/story_of_my_life_encrypted.csv",
+      "sha256": "af68b1e9a30f644b08e71899257f65a99caf9d931bdab58f63ccfe87ded46c6f",
+      "size_bytes": 1435925
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/sherlock_wikipedia_plaintext.txt",
+      "sha256": "17c1815551996bad973121e68e9cc82e9ab6dcc49168b9abecd1a36a6ac88dfd",
+      "size_bytes": 6298694
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/dataset3.txt",
+      "sha256": "98b054a232518c99b7379e8bcdcab5739970fd33ec9ebda4808cb91938b72d9c",
+      "size_bytes": 12652954
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/wikipedia_plaintext/sherlock_wikipedia_plaintext.txt",
+      "sha256": "c9690a057cd374d3df69f5aeba2c5200a150350ddb4be9a15fab2d0843c74c91",
+      "size_bytes": 6298692
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/wikipedia_plaintext/checkpoint.sqlite3",
+      "sha256": "9ec6710ecf3abae9f243eb74c3d33e23e943bf5d16c620f37e222689f61e7ee6",
+      "size_bytes": 78999552
+    },
+    {
+      "path": "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/wikipedia_expansion/checkpoint.sqlite3",
+      "sha256": "b43760f4163741361ca5d37dfb0e1870c467e25ddccd93abc4ae73870972e5b6",
+      "size_bytes": 352014336
+    }
+  ],
+  "code_sha256": "4e989289086350144a3919444ce025f00063887bb119329b75292525de05dc32",
+  "verifier_sha256": "86754690f4a47d9fde517fb834576f8c1335bc740889f97211a1e5aea9b8454a",
+  "versions": {
+    "datasets": "5.1.0",
+    "spacy": "3.8.18",
+    "huggingface-hub": "2.4.0",
+    "pyarrow": "26.0.0"
+  },
+  "articles_file_sha256": "4700798044ce1d8d59757f459a91af3ca2f0c43d96e4c37ad406c3b999d7ab34",
+  "statistics": {
+    "articles_processed": 49806,
+    "candidates_extracted": 1831219,
+    "sentences_rejected": 1031219,
+    "final_lines": 800000,
+    "total_words": 16357684,
+    "total_bytes": 100546912,
+    "outputs": [
+      {
+        "file": "sherlock_wikipedia_part_1.txt",
+        "lines": 200000,
+        "words": 4100949,
+        "lines_with_numbers": 88830,
+        "size_bytes": 25184300,
+        "sha256": "edcf06a43f2d1620441427696b8e263101f57a0ae2d4ff36b3c3c2d2297c4146"
+      },
+      {
+        "file": "sherlock_wikipedia_part_2.txt",
+        "lines": 200000,
+        "words": 4114404,
+        "lines_with_numbers": 87903,
+        "size_bytes": 25272082,
+        "sha256": "6d3def07442c4c7c7c1d8ace65953ef16b064b34f3bb32fca1425b5b874f254e"
+      },
+      {
+        "file": "sherlock_wikipedia_part_3.txt",
+        "lines": 200000,
+        "words": 4043076,
+        "lines_with_numbers": 84020,
+        "size_bytes": 24880561,
+        "sha256": "0509772da8848389b8ec17408a2b80ccb2018e136bd407c8add0c90b8ead78e0"
+      },
+      {
+        "file": "sherlock_wikipedia_part_4.txt",
+        "lines": 200000,
+        "words": 4099255,
+        "lines_with_numbers": 89735,
+        "size_bytes": 25209969,
+        "sha256": "6a14ccae3e8bf2fa8c7d41d2162c1a3a2e5bf6c3b199f24dd9c7166efcdfc2fa"
+      }
+    ],
+    "rejections": {
+      "heading_list_or_fragment": 525628,
+      "back_matter": 474986,
+      "new_duplicate": 14185,
+      "new_12_word_passage": 15766,
+      "prior_sentence": 519,
+      "prior_12_word_passage": 135
+    }
+  }
+}

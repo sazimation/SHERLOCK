@@ -1,0 +1,19 @@
+{
+  "verified_utc": "2026-11-01T12:02:17.609465+00:00",
+  "sentences_verified": 62683,
+  "plaintext_sha256": "c9690a057cd374d3df69f5aeba2c5200a150350ddb4be9a15fab2d0843c74c91",
+  "checks": [
+    "UTF-8",
+    "50-250 characters",
+    "basic quality filters",
+    "global deduplication",
+    "exact source substring before whitespace/apostrophe normalization",
+    "source article hashes",
+    "metadata line mapping",
+    "statistics reconciliation"
+  ],
+  "completed_run_repeat_sha256_unchanged": true,
+  "sqlite_quick_check": "ok",
+  "qualitative_sample_size": 60,
+  "tests_passed": 9
+}
