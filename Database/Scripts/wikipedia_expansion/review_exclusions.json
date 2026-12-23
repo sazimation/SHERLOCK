@@ -1,0 +1,26 @@
+[
+  {
+    "text": "Hagen kills Alberich after not returning the Tarnhelm to him and then serves of council to Gunther after the incident at the church.",
+    "reason": "Malformed source phrase 'serves of council'; reject without rewriting."
+  },
+  {
+    "text": "As other mosque this mosque has a dome that indicate the Qibla.",
+    "reason": "Malformed introductory wording and subject-verb disagreement; reject without rewriting."
+  },
+  {
+    "text": "Vowel sounds can also be realised as can be pronounced as in word-initial position.",
+    "reason": "Source extraction lost phonetic content, leaving a malformed and incomplete construction."
+  },
+  {
+    "text": "Later the architecture of that time made pillar in order to support the weight of dome.",
+    "reason": "Malformed source wording and missing articles; reject without rewriting."
+  },
+  {
+    "text": "The personnel for occupational health services acts independent from employers and workers.",
+    "reason": "Source sentence has agreement and adverb-form errors; reject without rewriting."
+  },
+  {
+    "text": "Cruise ship passengers visit Guatemala chiefly for its Mayan culture, which sites are located throughout the country.",
+    "reason": "Malformed relative-clause construction in the source; reject without rewriting."
+  }
+]

@@ -1,0 +1,323 @@
+{
+  "verified_sentences": 130008,
+  "prior_sentence_overlap": 0,
+  "internal_duplicate_sentences": 0,
+  "cipher_splitter_compatible_lines": 130008,
+  "plaintext_sha256": "98b054a232518c99b7379e8bcdcab5739970fd33ec9ebda4808cb91938b72d9c",
+  "exclusion_files": [
+    "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/Gatsby_encrypted.csv",
+    "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/ben_franklin_encrypted.csv",
+    "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/call_of_the_wild.csv",
+    "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/dataset1.csv",
+    "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/dataset2.csv",
+    "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/fang_encrypted.csv",
+    "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/iron_heel_encrypted.csv",
+    "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/seawolf_encrypted.csv",
+    "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/story_of_my_life_encrypted.csv",
+    "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/sherlock_wikipedia_plaintext.txt",
+    "/Users/sazimation/Studies/fall26/CSE299/SherlockLM/wikipedia_plaintext/sherlock_wikipedia_plaintext.txt"
+  ],
+  "sample_seed": 20261114,
+  "sample": [
+    {
+      "line": 3219,
+      "title": "Baranagar",
+      "text": "Dakshineshwar Kali Temple lies just a quarter of a mile from this place."
+    },
+    {
+      "line": 3476,
+      "title": "Metropolitan Adelaide Transport Study",
+      "text": "An express bus service along the freeway giving a similar service to the current O-Bahn was proposed."
+    },
+    {
+      "line": 8399,
+      "title": "Roustabout",
+      "text": "Traditionally, it referred to a worker with broad-based, non-specific skills."
+    },
+    {
+      "line": 16371,
+      "title": "Jaco Van Dormael",
+      "text": "Van Dormael was raised in Germany until age seven, when his family returned to Belgium."
+    },
+    {
+      "line": 16904,
+      "title": "France–United Kingdom relations",
+      "text": "The United Kingdom has an embassy in Paris and consulates in Bordeaux and Marseille and a trade office in Lyon."
+    },
+    {
+      "line": 19602,
+      "title": "Scouting and Guiding in Queensland",
+      "text": "The Baden-Powell Guild also operates in Queensland and has many sub-branches and members."
+    },
+    {
+      "line": 20160,
+      "title": "Last Human",
+      "text": "The planet starts to pass through the Omni-Zone, and the remaining crew take shelter in the caves for three weeks as the planet is pounded by storms."
+    },
+    {
+      "line": 24189,
+      "title": "Dark Kingdom: The Dragon King",
+      "text": "Gunther is disillusioned but Hagen plans on Siegfried's death the next day during the hunt as a simple accident."
+    },
+    {
+      "line": 25342,
+      "title": "Jeanette Schmid",
+      "text": "Schmid continued to tour the world under the stage name Baroness Lips von Lipstrill, including a successful stint on Broadway."
+    },
+    {
+      "line": 27662,
+      "title": "Islam in Chile",
+      "text": "However, the census did not indicate whether they were men or women, nationals or foreigners."
+    },
+    {
+      "line": 28879,
+      "title": "Mother Brook",
+      "text": "The brook's flow is under the control of the Massachusetts Department of Conservation and Recreation and is used for flood control on the Charles."
+    },
+    {
+      "line": 30984,
+      "title": "Land Rover Tangi",
+      "text": "Plates of ballistic steel were added to each side of the rear cargo bed and an armoured steel door was fitted to the rear."
+    },
+    {
+      "line": 31310,
+      "title": "Luotian County",
+      "text": "Luotian is located in the northeast of Hubei Province and it is separated from Anhui Province by the Dabie mountains in the north."
+    },
+    {
+      "line": 31577,
+      "title": "Saint Renatus",
+      "text": "Thus, Renatus of Angers and Renatus of Sorrento were identified as being the same person."
+    },
+    {
+      "line": 35537,
+      "title": "Dadanawa Ranch",
+      "text": "The preferred means of travel to Dadanawa is by jeep."
+    },
+    {
+      "line": 38150,
+      "title": "Statues of Gudea",
+      "text": "Statue F is similar to statue B; both are missing their heads, and have on their lap a board with a measuring scale and a stylus, only statue F doesn't have a ground plan."
+    },
+    {
+      "line": 48155,
+      "title": "Lê Lợi",
+      "text": "Although Ma Ji did the bidding of His Majesty, his conduct provided the catalyst that brought the new uprising."
+    },
+    {
+      "line": 49671,
+      "title": "History of Western civilization",
+      "text": "Adam Smith developed and published The Wealth of Nations, the first work in modern economics."
+    },
+    {
+      "line": 51729,
+      "title": "Bulldozer (character)",
+      "text": "One of Bulldozer's more recent defeats came at the hands of the group known as the Runaways."
+    },
+    {
+      "line": 52045,
+      "title": "Kurds in Turkey",
+      "text": "The Dersim massacre is often confused with the Dersim Rebellion that took place during these events."
+    },
+    {
+      "line": 55140,
+      "title": "Battle of Port Royal",
+      "text": "By the time she was worked free, the day was too far gone to continue the attack."
+    },
+    {
+      "line": 56345,
+      "title": "Cardenden railway station",
+      "text": "The nearest public phone is at Bowhill Club, a short walk from the station."
+    },
+    {
+      "line": 57355,
+      "title": "World of Our Own (song)",
+      "text": "Until the first chorus, the band members sing beneath a bridge."
+    },
+    {
+      "line": 59649,
+      "title": "Firhouse",
+      "text": "Historically the broad area was part of the large post-Penal Law parish of Rathfarnham."
+    },
+    {
+      "line": 63030,
+      "title": "B-Fighter Kabuto",
+      "text": "Refusing to accept defeat, Mother Melzard continues her attacks, with Raija and Dezzle working against each other in their attacks on the B-Fighters."
+    },
+    {
+      "line": 63485,
+      "title": "Mato-tope",
+      "text": "Four Bears grew up in an earth lodge in the Mandan village On-a-Slant Village."
+    },
+    {
+      "line": 65168,
+      "title": "Elyasaf Kowner",
+      "text": "Elyasaf Kowner met each of the children in person, talked to them and took their photographs."
+    },
+    {
+      "line": 66241,
+      "title": "Taejodae of Goguryeo",
+      "text": "The Hae rulers indicate the brief rule of the Sono-clan and the rise of King Taejo may indicate that the Go rulers of the Gyeru-clan regained power."
+    },
+    {
+      "line": 68508,
+      "title": "Whiskey Au Go Go fire",
+      "text": "The jury found that the fire was lit as part of an extortion-terror campaign aimed at Brisbane nightclub operators, and they were sentenced to life in prison."
+    },
+    {
+      "line": 70792,
+      "title": "Miller-Boyett Productions",
+      "text": "After both shows were cancelled, the company was shut down."
+    },
+    {
+      "line": 72554,
+      "title": "Desert Punk",
+      "text": "Fuyuo is the biggest of the three, and is seen giving orders occasionally."
+    },
+    {
+      "line": 73886,
+      "title": "Occupational Health Services Convention, 1985",
+      "text": "Occupational health services are informed about known health hazards by employers and workers."
+    },
+    {
+      "line": 74110,
+      "title": "Sheep–goat hybrid",
+      "text": "Whether in fact viable germ cells of both species may be, or have been, produced within the same individual is unknown."
+    },
+    {
+      "line": 76933,
+      "title": "P. Roy Vagelos",
+      "text": "Vagelos deferred military service while in medical school, but he was obligated to serve a two-year stint as an Army doctor."
+    },
+    {
+      "line": 80448,
+      "title": "Barmbrack",
+      "text": "The Halloween Brack traditionally contained various objects baked into the bread and was used as a sort of fortune-telling game."
+    },
+    {
+      "line": 83921,
+      "title": "Wild Arms 5",
+      "text": "The world map is not scaled down, and towns and dungeons can be seen in their real size."
+    },
+    {
+      "line": 85661,
+      "title": "Dominic Dobson",
+      "text": "Dobson was raised in, and currently resides in, Seattle."
+    },
+    {
+      "line": 85784,
+      "title": "Water (Battlestar Galactica)",
+      "text": "While Crashdown comes up with nothing, Boomer's scans reveal water on the moon they are investigating."
+    },
+    {
+      "line": 91234,
+      "title": "Nodocephalosaurus",
+      "text": "The Kirtland Formation was better drained than the underlying Fruitland Formation due to the lack of coal swamps."
+    },
+    {
+      "line": 96178,
+      "title": "European Psychologist",
+      "text": "Integrative articles and reviews constitute the core material published in the journal."
+    },
+    {
+      "line": 97005,
+      "title": "Shawn Brady and Belle Black",
+      "text": "When Shawn finally escaped from Jan's clutches, he had a motorcycle accident and lost part of his memory."
+    },
+    {
+      "line": 100202,
+      "title": "1982 24 Hours of Le Mans",
+      "text": "Sixth was the Ferrari of the Prancing Horse Farm team, which had kept out of trouble and picked up three places in the last two hours."
+    },
+    {
+      "line": 100977,
+      "title": "Foss v Harbottle",
+      "text": "The proper course is for the company to bring the action and recoup the loss with the consequence that the value of the shares will be restored."
+    },
+    {
+      "line": 101719,
+      "title": "Human rights in Romania",
+      "text": "Domestic violence is a serious problem in Romania."
+    },
+    {
+      "line": 102664,
+      "title": "Estádio Kléber Andrade",
+      "text": "The new stadium construction started some time after that."
+    },
+    {
+      "line": 109117,
+      "title": "West Bengal Police",
+      "text": "The West Bengal Police is one of the two police forces of the Indian state of West Bengal."
+    },
+    {
+      "line": 110705,
+      "title": "Pritchardia remota",
+      "text": "The trees were cleared for agriculture and used for timber and firewood."
+    },
+    {
+      "line": 110748,
+      "title": "History of submarines",
+      "text": "The submarine and its plane could then act as a reconnaissance unit ahead of the fleet, an essential role at a time when radar was not available."
+    },
+    {
+      "line": 111256,
+      "title": "Dining in",
+      "text": "The traditional toasts after dinner for ships at sea are listed below."
+    },
+    {
+      "line": 115552,
+      "title": "United States Air Force Medical Service",
+      "text": "The Nurse Corps consists entirely of commissioned officers."
+    },
+    {
+      "line": 115988,
+      "title": "Jules Tavernier (EastEnders)",
+      "text": "After stealing his money, one of the girls beats him over the head with a plank of wood."
+    },
+    {
+      "line": 118805,
+      "title": "Revolutions of 1989",
+      "text": "The problem with the mass migration is that it has now started a deepening divide between the rural poor and the rich urban people."
+    },
+    {
+      "line": 120270,
+      "title": "Attaullah Khan Esakhelvi",
+      "text": "Despite the restriction on music in his home, Attaullah secretly sought to learn more about music."
+    },
+    {
+      "line": 121833,
+      "title": "Hobe Ferris",
+      "text": "In his first season with the Millers, Ferris's performance with the bat improved slightly; however, the following year he exploded."
+    },
+    {
+      "line": 122904,
+      "title": "Testament of Abraham",
+      "text": "Then Abraham invites Michael to his home and offers Michael the use of a horse to get there, which Michael refuses."
+    },
+    {
+      "line": 126411,
+      "title": "Wateren",
+      "text": "Wateren is a hamlet in the Dutch province of Drenthe."
+    },
+    {
+      "line": 127243,
+      "title": "Anthony Alabi",
+      "text": "Alabi was tried at left tackle during training camp, and shortly after returning to practice from an ankle injury he was shifted to right tackle."
+    },
+    {
+      "line": 127306,
+      "title": "Blue Hill Meteorological Observatory",
+      "text": "The first floor of the tower contains the director's office."
+    },
+    {
+      "line": 127408,
+      "title": "Thalaiyar Falls",
+      "text": "The very edge at the top of the Falls has a low concrete wall on either side concentrating the flow of water to focus the falls into a better rat tail shape."
+    },
+    {
+      "line": 128937,
+      "title": "De Punt",
+      "text": "De Punt is a village in the Dutch province of Drenthe."
+    }
+  ]
+}

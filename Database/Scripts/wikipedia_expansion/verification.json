@@ -1,0 +1,21 @@
+{
+  "verified_utc": "2026-11-14T07:05:55.762286+00:00",
+  "sentences_verified": 130008,
+  "plaintext_sha256": "98b054a232518c99b7379e8bcdcab5739970fd33ec9ebda4808cb91938b72d9c",
+  "checks": [
+    "UTF-8",
+    "50-250 characters",
+    "basic quality filters",
+    "global deduplication",
+    "exact source substring before whitespace/apostrophe normalization",
+    "source article hashes",
+    "metadata line mapping",
+    "statistics reconciliation"
+  ],
+  "previous_article_overlap": 0,
+  "previous_sentence_overlap": 0,
+  "shared_twelve_word_passages": 0,
+  "existing_inputs_unchanged": true,
+  "compatible_with_existing_cipher_sentence_split": true,
+  "combined_unique_plaintexts": 203345
+}
