@@ -1,0 +1,12 @@
+{
+  "verified_source_lines": 800000,
+  "prior_article_overlap": 0,
+  "prior_sentence_overlap": 0,
+  "internal_sentence_duplicates": 0,
+  "shared_12_word_passages": 0,
+  "passage_entries_verified": 8358744,
+  "passage_multiset_sha256_sum": "db62a53bc3ce41d633990fee160b9c61d2fb28c6b117c0de070b08326d1aff66",
+  "passage_verification": "Unique passage primary keys plus regenerated count and 256-bit SHA-256 multiset sum of (owner,hash).",
+  "all_input_hashes_unchanged": true,
+  "sqlite_integrity": "ok"
+}

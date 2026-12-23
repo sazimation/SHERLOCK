@@ -1,0 +1,50 @@
+{
+  "articles_processed": 49806,
+  "candidates_extracted": 1831219,
+  "sentences_rejected": 1031219,
+  "final_lines": 800000,
+  "total_words": 16357684,
+  "total_bytes": 100546912,
+  "outputs": [
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "lines": 200000,
+      "words": 4100949,
+      "lines_with_numbers": 88830,
+      "size_bytes": 25184300,
+      "sha256": "edcf06a43f2d1620441427696b8e263101f57a0ae2d4ff36b3c3c2d2297c4146"
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "lines": 200000,
+      "words": 4114404,
+      "lines_with_numbers": 87903,
+      "size_bytes": 25272082,
+      "sha256": "6d3def07442c4c7c7c1d8ace65953ef16b064b34f3bb32fca1425b5b874f254e"
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "lines": 200000,
+      "words": 4043076,
+      "lines_with_numbers": 84020,
+      "size_bytes": 24880561,
+      "sha256": "0509772da8848389b8ec17408a2b80ccb2018e136bd407c8add0c90b8ead78e0"
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "lines": 200000,
+      "words": 4099255,
+      "lines_with_numbers": 89735,
+      "size_bytes": 25209969,
+      "sha256": "6a14ccae3e8bf2fa8c7d41d2162c1a3a2e5bf6c3b199f24dd9c7166efcdfc2fa"
+    }
+  ],
+  "rejections": {
+    "heading_list_or_fragment": 525628,
+    "back_matter": 474986,
+    "new_duplicate": 14185,
+    "new_12_word_passage": 15766,
+    "prior_sentence": 519,
+    "prior_12_word_passage": 135
+  }
+}

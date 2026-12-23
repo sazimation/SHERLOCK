@@ -1,0 +1,281 @@
+{
+  "passed": true,
+  "new_lines": 800000,
+  "existing_csv_rows": {
+    "dataset1.csv": 30910,
+    "dataset2.csv": 44045,
+    "dataset3.csv": 130008
+  },
+  "combined_rows_before_further_filtering": 1004963,
+  "normalized_overlap_with_prior_data": 0,
+  "internal_duplicates": 0,
+  "original_input_hashes_unchanged": true,
+  "files": [
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "lines": 200000,
+      "words": 4100949,
+      "sha256": "edcf06a43f2d1620441427696b8e263101f57a0ae2d4ff36b3c3c2d2297c4146"
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "lines": 200000,
+      "words": 4114404,
+      "sha256": "6d3def07442c4c7c7c1d8ace65953ef16b064b34f3bb32fca1425b5b874f254e"
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "lines": 200000,
+      "words": 4043076,
+      "sha256": "0509772da8848389b8ec17408a2b80ccb2018e136bd407c8add0c90b8ead78e0"
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "lines": 200000,
+      "words": 4099255,
+      "sha256": "6a14ccae3e8bf2fa8c7d41d2162c1a3a2e5bf6c3b199f24dd9c7166efcdfc2fa"
+    }
+  ],
+  "samples": [
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "line": 1059,
+      "text": "Each flower is about a centimeter long."
+    },
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "line": 19335,
+      "text": "There are two self-justification strategies: internal self-justification (IS) and external self-justification (ES)."
+    },
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "line": 21543,
+      "text": "They disbanded in 2006."
+    },
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "line": 42022,
+      "text": "The SVP retained its outright majority in South Tyrol, while the Civica became the largest party in Trentino."
+    },
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "line": 45787,
+      "text": "The idol of the deity is said to be made of an amalgam of nine poisonous substances which forms an eternal medicine when mixed in a certain ratio."
+    },
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "line": 47366,
+      "text": "Central Italy includes the regions of Tuscany, Umbria, Marche and Lazio."
+    },
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "line": 73643,
+      "text": "Local craft fairs provided him with income to purchase new equipment and materials."
+    },
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "line": 88477,
+      "text": "On 17 October 1923, Walter Massy-Greene (Nationalist) was appointed as a New South Wales Senator to succeed Edward Millen (Nationalist)."
+    },
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "line": 91366,
+      "text": "He serves on the Foreign Affairs Committee and the Privileges Committee."
+    },
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "line": 94786,
+      "text": "Respond to a major terrorist attack."
+    },
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "line": 138097,
+      "text": "there were 13 FCS offices located in Baltimore City and the surrounding counties of Anne Arundel, Baltimore, Carroll, Harford, and Howard."
+    },
+    {
+      "file": "sherlock_wikipedia_part_1.txt",
+      "line": 159685,
+      "text": "Mr. Philip did not leave when the party completed their objective and turned homeward."
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "line": 30250,
+      "text": "Anna Canard: Another GCL Club member, whom Lisa associates with more as the story progresses."
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "line": 43046,
+      "text": "When: duration, post-event vs during-event vs delayed, etc."
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "line": 44747,
+      "text": "Ironically, John never played bass on any Aftermath recording and was not even a bass player."
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "line": 64171,
+      "text": "On December 17, 2006, Information Minister Mohammed al-Sanoussi resigned, a day before he was scheduled to be questioned in parliament over allegations that he tried to restrict satellite TV stations during this year's legislative elections."
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "line": 90197,
+      "text": "It is published every Thursday."
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "line": 91881,
+      "text": "It was the second Australian television program to be produced exclusively for an HDTV multichannel, the first being The NightCap."
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "line": 92044,
+      "text": "According to the BPA, \u201cThe loser here is the environment because ordinary plastic is still being used to make products that get into the open environment every day, where they will lie or float around for decades."
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "line": 95436,
+      "text": "This request was also made to please Louis XVI."
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "line": 103199,
+      "text": "On 20 November, the first conviction for slavery was obtained in the case of two enslaved youths."
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "line": 107219,
+      "text": "The couple resided in Newtonville, Massachusetts until Conkey\u2019s death on March 19, 1903."
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "line": 156031,
+      "text": "The Enefit process also incorporates fluid bed ash cooler and waste heat boiler commonly used in coal-fired boilers to convert waste heat to steam for power generation."
+    },
+    {
+      "file": "sherlock_wikipedia_part_2.txt",
+      "line": 157818,
+      "text": "Stephen Thompson (born 15 April 1989) is an English footballer who plays as a striker for club Stockton Town."
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "line": 646,
+      "text": "Many of them remain part of the national repertoire and are frequently performed by choirs and brass bands."
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "line": 20383,
+      "text": "It is now regarded as a jazz standard."
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "line": 20659,
+      "text": "In 2004, the NOW Legal Defense and Education Fund rebranded to Legal Momentum, a more succinct, mission-centric name that reflects the evolution and ongoing work of the organization."
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "line": 24098,
+      "text": "In 2012 she appeared in Mother Goose alongside her former Anglia television colleague Paul Lavers."
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "line": 38968,
+      "text": "To commemorate this success the Commander Nakkan Sattan of Paradur made a gift of a perpetual lamp to the temple of Tiruvalandurai-Mahadeva at Siru-Paluvur."
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "line": 55069,
+      "text": "Finally, the method is used for an indirect determination of the surfactant content of industrial cleaning or coating baths because the dynamic surface tension in a particular range of bubble formation rates shows a strong correlation with the concentration."
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "line": 60433,
+      "text": "Charlemagne later imposed the Rule of Saint Benedict."
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "line": 86009,
+      "text": "His published work describes Indigofera species occurring in Colombia, including Indigofera hirsuta, Indigofera lespedezioides and Indigofera suffruticosa."
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "line": 92083,
+      "text": "Aude, or Alda, Alde, was the sister of Oliver and betrothed of Roland in The Song of Roland, and other chansons de geste."
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "line": 97123,
+      "text": "The Kuomintang's revolutionary ideology in the 1920s incorporated unique Chinese socialism as part of its ideology."
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "line": 122907,
+      "text": "Kallur Vadakkummuri is connected to NH47 through Palayam Parambu Bridge and Annamanada Pulikkakadavu Bridge over the Chalakudy River."
+    },
+    {
+      "file": "sherlock_wikipedia_part_3.txt",
+      "line": 178024,
+      "text": "He served under Sir Charles Warren in the Bechuanaland Expedition between 1884 and 1885 and while there raised and commanded the 4th Pioneer Regiment."
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "line": 6617,
+      "text": "who was accused of witchcraft and burned at the stake in 1498."
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "line": 34709,
+      "text": "The terms were modified to limit the moratorium to a three-year period."
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "line": 45910,
+      "text": "Journal of Memory and Language, 23(1), 39\u201366."
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "line": 51243,
+      "text": "In October 2020, Garson announced he would be producing an online livestream concert on January 8, 2021 \u2013 what would have been Bowie's birthday and the weekend of the fifth anniversary of Bowie's passing called \"A Bowie Celebration: Just For One Day!\""
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "line": 56991,
+      "text": "He was moved to the post of Secretary of State at the Ministry of Transport on 21 July 1994 before being promoted to the position of Minister of Agriculture on 7 December 1997."
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "line": 68932,
+      "text": "Jenny's brother Rex turns into a monkey and she spends her time trying to hide this from her parents."
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "line": 113090,
+      "text": "Norton factory riders on Inters, including Jimmie Guthrie, Jimmy Simpson, Stanley Woods were household names of the era."
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "line": 136567,
+      "text": "Sunny found it difficult to express herself to the other female teens on her first day in Ramsay Street and instead she chose to talk to 'Lost Boy' from the radio station, Pirate Net about her past and her hurtful relationship with her sister."
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "line": 161648,
+      "text": "This means there are loosely defined margins of this lipoma."
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "line": 162562,
+      "text": "Eixample district council see, built in 1893 by Pere Falqu\u00e9s Urp\u00ed."
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "line": 168959,
+      "text": "The school is using a science-based curriculum, which emphasizes and deals more with Sciences (General Science, Geology, Earth Sciences, Inorganic and Bio Chemistry, Biology, Genetics, Physics, and Environmental Sciences), and Mathematics (Algebra, Consumer Mathematics, Trigonometry, Geometry, Calculus, Computer Sciences, and Statistics)."
+    },
+    {
+      "file": "sherlock_wikipedia_part_4.txt",
+      "line": 196773,
+      "text": "During the Second World War, Partisan forces took up positions in Kri\u017eevska Vas and neighboring Zagorica pri Dolskem."
+    }
+  ]
+}
