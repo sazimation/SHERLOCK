@@ -1,0 +1,36 @@
+[
+  {
+    "baseline": "Frequency",
+    "sherlock_only": 1951,
+    "baseline_only": 0,
+    "p_value": null,
+    "delta": 0.7225925925925926,
+    "bootstrap_95": [
+      0.705925925925926,
+      0.7392592592592593
+    ],
+    "p_note": "Below floating-point range; exact two-sided value is 2**(-1950)."
+  },
+  {
+    "baseline": "Hill climbing",
+    "sherlock_only": 890,
+    "baseline_only": 136,
+    "p_value": 2.509625272879892e-136,
+    "delta": 0.27925925925925926,
+    "bootstrap_95": [
+      0.25851851851851854,
+      0.3
+    ]
+  },
+  {
+    "baseline": "Annealing",
+    "sherlock_only": 579,
+    "baseline_only": 215,
+    "p_value": 2.3922236526613638e-39,
+    "delta": 0.1348148148148148,
+    "bootstrap_95": [
+      0.11518518518518518,
+      0.15444444444444444
+    ]
+  }
+]

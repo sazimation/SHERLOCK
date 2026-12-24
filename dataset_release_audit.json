@@ -1,0 +1,208 @@
+{
+  "total_rows": 718418,
+  "unique_normalized_plaintexts": 689704,
+  "duplicate_normalized_plaintexts": 28714,
+  "unique_plaintext_ciphertext_pairs": 695958,
+  "duplicate_pairs": 22460,
+  "unique_keywords_used": 3630,
+  "unique_substitution_alphabets": 3625,
+  "length_distribution": {
+    "101-250": 311144,
+    "26-50": 57181,
+    "251-500": 17166,
+    "1-25": 52990,
+    "51-100": 279546,
+    "501+": 391
+  },
+  "issues": {
+    "non_ascii_plaintext": 42137
+  },
+  "issue_examples": [
+    {
+      "file": "dataset1.csv",
+      "row": 3,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 5,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 7,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 10,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 16,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 17,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 21,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 24,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 27,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 29,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 30,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 31,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 36,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 37,
+      "reason": "non_ascii_plaintext"
+    },
+    {
+      "file": "dataset1.csv",
+      "row": 40,
+      "reason": "non_ascii_plaintext"
+    }
+  ],
+  "files": [
+    {
+      "file": "dataset1.csv",
+      "sha256": "1f83d4e785ad2fc44f3c5bc532428720e80d60ed417463bb8ba2bf97b4877614",
+      "headers": [
+        "SERIAL NUMBER",
+        "KEYWORD",
+        "PLAINTEXT",
+        "CIPHERTEXT"
+      ],
+      "unique_keywords": 3628,
+      "rows": 30910,
+      "characters": 2694708,
+      "non_ascii_plaintext": 8718,
+      "duplicate_normalized_plaintext": 934,
+      "duplicate_pairs": 143
+    },
+    {
+      "file": "dataset2.csv",
+      "sha256": "6d920aa3f6f59cab301bec8015cdd03adbec3c2db25c6cec3d2b665b4520d2a4",
+      "headers": [
+        "SERIAL NUMBER",
+        "KEYWORD",
+        "PLAINTEXT",
+        "CIPHERTEXT"
+      ],
+      "unique_keywords": 3630,
+      "rows": 44045,
+      "characters": 4147658,
+      "duplicate_normalized_plaintext": 684,
+      "duplicate_pairs": 529
+    },
+    {
+      "file": "dataset3.csv",
+      "sha256": "50b1d4a136a367d70c3661dad5589188bf65234c64399a799d97eaba358b0b28",
+      "headers": [
+        "SERIAL NUMBER",
+        "KEYWORD",
+        "PLAINTEXT",
+        "CIPHERTEXT"
+      ],
+      "unique_keywords": 3630,
+      "rows": 130008,
+      "characters": 12522946,
+      "duplicate_normalized_plaintext": 2
+    },
+    {
+      "file": "dataset4.csv",
+      "sha256": "6cb320cd72bdcf3a07493b6d8b889f08401ec06e13355482a353d56de4346cbe",
+      "headers": [
+        "SERIAL NUMBER",
+        "KEYWORD",
+        "PLAINTEXT",
+        "CIPHERTEXT"
+      ],
+      "unique_keywords": 3630,
+      "rows": 127844,
+      "characters": 13570096,
+      "non_ascii_plaintext": 8825,
+      "duplicate_normalized_plaintext": 6660,
+      "duplicate_pairs": 5344
+    },
+    {
+      "file": "dataset5.csv",
+      "sha256": "ea5e95ffc365bcd56c7cb6c145db4646c08f21527bf8fab72b67d9c8a103b8e1",
+      "headers": [
+        "SERIAL NUMBER",
+        "KEYWORD",
+        "PLAINTEXT",
+        "CIPHERTEXT"
+      ],
+      "unique_keywords": 3630,
+      "rows": 128406,
+      "characters": 13759752,
+      "duplicate_normalized_plaintext": 6919,
+      "duplicate_pairs": 5624,
+      "non_ascii_plaintext": 8109
+    },
+    {
+      "file": "dataset6.csv",
+      "sha256": "4209f7ad1c750b9203de8ed67c20aa11d4fd517778be01b438ee73181e14b6ad",
+      "headers": [
+        "SERIAL NUMBER",
+        "KEYWORD",
+        "PLAINTEXT",
+        "CIPHERTEXT"
+      ],
+      "unique_keywords": 3630,
+      "rows": 132045,
+      "characters": 14040571,
+      "non_ascii_plaintext": 8018,
+      "duplicate_normalized_plaintext": 7063,
+      "duplicate_pairs": 5715
+    },
+    {
+      "file": "dataset7.csv",
+      "sha256": "22ede0b2c221b6ba14f64197d56a5baa90cadf0f0b4b6c62849e3843a5639ccc",
+      "headers": [
+        "SERIAL NUMBER",
+        "KEYWORD",
+        "PLAINTEXT",
+        "CIPHERTEXT"
+      ],
+      "unique_keywords": 3630,
+      "rows": 125160,
+      "characters": 13423098,
+      "non_ascii_plaintext": 8467,
+      "duplicate_normalized_plaintext": 6452,
+      "duplicate_pairs": 5105
+    }
+  ]
+}
