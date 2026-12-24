@@ -1,0 +1,14 @@
+{
+  "out": "/content/drive/MyDrive/SHERLOCK-runs/full-continuation",
+  "steps": 149365,
+  "batch": 4,
+  "check_every": 250,
+  "val_size": 32,
+  "demo": null,
+  "warm_start": "/content/sherlock_continuation/pilot/runs/mac-100k/best",
+  "shuffle_seed": 299,
+  "train_split": "train_remaining",
+  "resumable": true,
+  "device": "cuda",
+  "base_revision": "68377bdc18a2ffec8a0533fef03b1c513a4dd49d"
+}

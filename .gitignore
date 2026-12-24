@@ -12,10 +12,6 @@ temp/
 *.tmp
 *.log
 
-# Model weights and checkpoints
-backups/
-checkpoint-backup-*/
-pilot/base/
 
 *.safetensors
 *.pt
@@ -24,8 +20,8 @@ pilot/base/
 *.ckpt
 
 # Large datasets
-pilot/data/train_remaining.jsonl
-*.parquet
+
+
 
 # Credentials and secrets
 .env
@@ -42,3 +38,5 @@ token.json
 Thumbs.db
 .vscode/
 .idea/
+
+pilot/data/train_remaining.jsonl
