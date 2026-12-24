@@ -1,3 +1,4 @@
+
 # Python environment
 .venv/
 venv/
@@ -14,22 +15,16 @@ temp/
 # Model weights and checkpoints
 backups/
 checkpoint-backup-*/
-full-continuation/
 pilot/base/
-pilot/runs/
+
 *.safetensors
 *.pt
 *.pth
 *.bin
 *.ckpt
 
-# Datasets and evaluation artifacts
-pilot/data/
-evaluation/data/
-evaluation/results/
-test_dataset/
-
-*.jsonl
+# Large datasets
+pilot/data/train_remaining.jsonl
 *.parquet
 
 # Credentials and secrets
