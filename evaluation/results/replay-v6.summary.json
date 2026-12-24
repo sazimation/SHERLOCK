@@ -1,0 +1,22 @@
+{
+  "samples": 2700,
+  "v5": {
+    "macro_letter": 0.9462776228408285,
+    "micro_letter": 0.9959611973835037,
+    "word": 0.858791563113414,
+    "exact": 0.5059259259259259
+  },
+  "v6": {
+    "macro_letter": 0.9634582840096862,
+    "micro_letter": 0.9979880124779725,
+    "word": 0.9215752914764791,
+    "exact": 0.7214814814814815
+  },
+  "improved": 868,
+  "worse": 5,
+  "perfect_gained": 583,
+  "perfect_lost": 1,
+  "seconds": 48.875076700001955,
+  "threshold": 5,
+  "penalty": 2
+}

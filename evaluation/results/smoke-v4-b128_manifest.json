@@ -1,0 +1,18 @@
+{
+  "dataset": "ed0f7b2fa6518cd3c69c2713b3a9c4fe26001f9b948fe471005518363dc8bb7d",
+  "portal": "648fb858f02658ca500eafb3da7fc273ccd9422770a956eead43b922417d8816",
+  "adapter": {
+    "adapter_config.json": "e66e17e825b70557531bcad83cf2a00d24fd1a97186e5953fe83b7c07828a37d",
+    "adapter_model.safetensors": "089c9a43642f9025dbbf60700ca24f36cb6d216fc89a40cc83c9a5990e3c4285"
+  },
+  "count": 20,
+  "device": "cuda",
+  "torch": "2.11.0+cu128",
+  "chunk_size": 150,
+  "min_tokens": 192,
+  "version": 4,
+  "precision": "bf16",
+  "merge": true,
+  "batch_size": 128,
+  "window": 128
+}

@@ -1,0 +1,12 @@
+{
+  "evaluation\\data\\final_test.jsonl": "f45788a7675813cf25f0f7821f79ec12e77eee867abc774625cd1df925294b97",
+  "evaluation\\results\\final-neural.jsonl": "7657a14433abcc99346adf8551788462969d3ad1a8f5bd1dc1282e5451c965f9",
+  "evaluation\\results\\final-v6.jsonl": "a3a1f908b4efdf2810d1872492248f38c657b2d63c987e81338016daeade13ac",
+  "sherlock_portal_cloud.py": "6ca23deca2c62dd51cea2650a0e4ced648bbf546b515268c59205e9707fa67e3",
+  "script": "6b0809f6c73fbc02ffd2c2da772b3607d6836d7af19be2576243bdf636bc7502",
+  "device": "cuda-fp32",
+  "adapter": {
+    "adapter_config.json": "e66e17e825b70557531bcad83cf2a00d24fd1a97186e5953fe83b7c07828a37d",
+    "adapter_model.safetensors": "089c9a43642f9025dbbf60700ca24f36cb6d216fc89a40cc83c9a5990e3c4285"
+  }
+}

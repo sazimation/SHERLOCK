@@ -1,0 +1,177 @@
+{
+  "overall": {
+    "samples": 2700,
+    "v6": {
+      "macro_letter": 0.9642880363610001,
+      "micro_letter": 0.9978950138139718,
+      "word": 0.9212538160185969,
+      "exact": 0.7074074074074074
+    },
+    "frequency": {
+      "macro_letter": 0.26093909739579435,
+      "micro_letter": 0.3647775178323218,
+      "word": 0.018414156049753747,
+      "exact": 0.0,
+      "mean_seconds": 0.00016996140741361564,
+      "evaluations": 0
+    }
+  },
+  "by_length": {
+    "25": {
+      "samples": 93,
+      "v6": {
+        "macro_letter": 0.565457781821509,
+        "micro_letter": 0.5983122362869198,
+        "word": 0.29434203789042496,
+        "exact": 0.03225806451612903
+      },
+      "frequency": {
+        "macro_letter": 0.13801829507162575,
+        "micro_letter": 0.1485232067510549,
+        "word": 0.02777777777777778,
+        "exact": 0.0,
+        "mean_seconds": 1.3719354937684231e-05,
+        "evaluations": 0
+      }
+    },
+    "50": {
+      "samples": 159,
+      "v6": {
+        "macro_letter": 0.8462163910895755,
+        "micro_letter": 0.8567734235130297,
+        "word": 0.6744876891103306,
+        "exact": 0.32075471698113206
+      },
+      "frequency": {
+        "macro_letter": 0.20992059261089344,
+        "micro_letter": 0.21066242291625226,
+        "word": 0.012129380053908356,
+        "exact": 0.0,
+        "mean_seconds": 1.796163524434764e-05,
+        "evaluations": 0
+      }
+    },
+    "100": {
+      "samples": 764,
+      "v6": {
+        "macro_letter": 0.9682708720737432,
+        "micro_letter": 0.9712499736914108,
+        "word": 0.9078629519208272,
+        "exact": 0.5968586387434555
+      },
+      "frequency": {
+        "macro_letter": 0.2221149435859163,
+        "micro_letter": 0.22313893039799637,
+        "word": 0.01018697057768549,
+        "exact": 0.0,
+        "mean_seconds": 2.8743324613522286e-05,
+        "evaluations": 0
+      }
+    },
+    "250": {
+      "samples": 915,
+      "v6": {
+        "macro_letter": 0.9926464099244897,
+        "micro_letter": 0.9935457697130634,
+        "word": 0.9757307466866313,
+        "exact": 0.8218579234972677
+      },
+      "frequency": {
+        "macro_letter": 0.2399044321301312,
+        "micro_letter": 0.24150807700818766,
+        "word": 0.014362828547819393,
+        "exact": 0.0,
+        "mean_seconds": 4.472196721552955e-05,
+        "evaluations": 0
+      }
+    },
+    "500": {
+      "samples": 69,
+      "v6": {
+        "macro_letter": 0.9988745602711347,
+        "micro_letter": 0.9988685088137208,
+        "word": 0.9958653026427963,
+        "exact": 0.9710144927536232
+      },
+      "frequency": {
+        "macro_letter": 0.26743814368537444,
+        "micro_letter": 0.268639828489757,
+        "word": 0.01734038738533765,
+        "exact": 0.0,
+        "mean_seconds": 7.738260867789495e-05,
+        "evaluations": 0
+      }
+    },
+    "1000": {
+      "samples": 200,
+      "v6": {
+        "macro_letter": 0.9980200572694047,
+        "micro_letter": 0.9981325863678805,
+        "word": 0.9909234426771176,
+        "exact": 0.72
+      },
+      "frequency": {
+        "macro_letter": 0.31759943400553553,
+        "micro_letter": 0.31692677070828335,
+        "word": 0.02516294950818337,
+        "exact": 0.0,
+        "mean_seconds": 0.00017751400001543517,
+        "evaluations": 0
+      }
+    },
+    "2000": {
+      "samples": 200,
+      "v6": {
+        "macro_letter": 0.9995300052780803,
+        "micro_letter": 0.999567958209776,
+        "word": 0.9977822144992436,
+        "exact": 0.795
+      },
+      "frequency": {
+        "macro_letter": 0.35150050595599114,
+        "micro_letter": 0.3514542133893679,
+        "word": 0.03334762010438529,
+        "exact": 0.0,
+        "mean_seconds": 0.00033761599992431,
+        "evaluations": 0
+      }
+    },
+    "5000": {
+      "samples": 200,
+      "v6": {
+        "macro_letter": 0.9998974825773023,
+        "micro_letter": 0.999915534298354,
+        "word": 0.9995695879744584,
+        "exact": 0.895
+      },
+      "frequency": {
+        "macro_letter": 0.3868876035285929,
+        "micro_letter": 0.3885475066780696,
+        "word": 0.03950249506627459,
+        "exact": 0.0,
+        "mean_seconds": 0.0006913880000956851,
+        "evaluations": 0
+      }
+    },
+    "10000": {
+      "samples": 100,
+      "v6": {
+        "macro_letter": 0.999994532531438,
+        "micro_letter": 0.9999951528860525,
+        "word": 0.9999726775956285,
+        "exact": 0.99
+      },
+      "frequency": {
+        "macro_letter": 0.3946337439082661,
+        "micro_letter": 0.3950349396130387,
+        "word": 0.03482383264466951,
+        "exact": 0.0,
+        "mean_seconds": 0.0014524049999090495,
+        "evaluations": 0
+      }
+    }
+  },
+  "session_wall_seconds": 162.0046129000002,
+  "resumed_samples": 0,
+  "timing_note": "Per-method worker wall time excludes scorer initialization; parallel CPU contention affects timing."
+}

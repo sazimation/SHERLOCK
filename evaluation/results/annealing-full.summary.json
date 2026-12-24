@@ -1,0 +1,177 @@
+{
+  "overall": {
+    "samples": 2700,
+    "v6": {
+      "macro_letter": 0.9634582840096862,
+      "micro_letter": 0.9979880124779725,
+      "word": 0.9215752914764791,
+      "exact": 0.7214814814814815
+    },
+    "annealing": {
+      "macro_letter": 0.7915839900766077,
+      "micro_letter": 0.9807971531060913,
+      "word": 0.7131988268230134,
+      "exact": 0.5914814814814815,
+      "mean_seconds": 7.486413537518517,
+      "evaluations": 76040722
+    }
+  },
+  "by_length": {
+    "100": {
+      "samples": 764,
+      "v6": {
+        "macro_letter": 0.9719129098914672,
+        "micro_letter": 0.9753467195400852,
+        "word": 0.9159398107966017,
+        "exact": 0.643979057591623
+      },
+      "annealing": {
+        "macro_letter": 0.6363133259197365,
+        "micro_letter": 0.6480980256394117,
+        "word": 0.4816701372890892,
+        "exact": 0.2683246073298429,
+        "mean_seconds": 1.7292220109947671,
+        "evaluations": 21062252
+      }
+    },
+    "250": {
+      "samples": 915,
+      "v6": {
+        "macro_letter": 0.9932809408659904,
+        "micro_letter": 0.9937431192660551,
+        "word": 0.9770221467710114,
+        "exact": 0.8360655737704918
+      },
+      "annealing": {
+        "macro_letter": 0.8749619387007913,
+        "micro_letter": 0.887302752293578,
+        "word": 0.8149602869279416,
+        "exact": 0.6994535519125683,
+        "mean_seconds": 2.544031804918029,
+        "evaluations": 26423363
+      }
+    },
+    "50": {
+      "samples": 159,
+      "v6": {
+        "macro_letter": 0.8225493132996274,
+        "micro_letter": 0.8301353261967279,
+        "word": 0.6328167115902965,
+        "exact": 0.25157232704402516
+      },
+      "annealing": {
+        "macro_letter": 0.41156367397808147,
+        "micro_letter": 0.42839830337305596,
+        "word": 0.2420562316788732,
+        "exact": 0.06289308176100629,
+        "mean_seconds": 0.9572728031446517,
+        "evaluations": 3896969
+      }
+    },
+    "25": {
+      "samples": 93,
+      "v6": {
+        "macro_letter": 0.5443995745091821,
+        "micro_letter": 0.597187758478081,
+        "word": 0.29201228878648233,
+        "exact": 0.043010752688172046
+      },
+      "annealing": {
+        "macro_letter": 0.2098759064653402,
+        "micro_letter": 0.23076923076923073,
+        "word": 0.10862775217613928,
+        "exact": 0.0,
+        "mean_seconds": 0.4920099731182926,
+        "evaluations": 1641597
+      }
+    },
+    "500": {
+      "samples": 69,
+      "v6": {
+        "macro_letter": 0.9993325584400563,
+        "micro_letter": 0.9993717516705695,
+        "word": 0.996520102142291,
+        "exact": 0.8985507246376812
+      },
+      "annealing": {
+        "macro_letter": 0.9510365824988173,
+        "micro_letter": 0.9526529213547319,
+        "word": 0.9206752735078879,
+        "exact": 0.855072463768116,
+        "mean_seconds": 4.31201021159422,
+        "evaluations": 2041211
+      }
+    },
+    "1000": {
+      "samples": 200,
+      "v6": {
+        "macro_letter": 0.9985569975412251,
+        "micro_letter": 0.9987004141451309,
+        "word": 0.9931204598468202,
+        "exact": 0.74
+      },
+      "annealing": {
+        "macro_letter": 0.9998643255963942,
+        "micro_letter": 0.9998590810518817,
+        "word": 0.9993845871369053,
+        "exact": 0.945,
+        "mean_seconds": 7.126625766499997,
+        "evaluations": 5979177
+      }
+    },
+    "2000": {
+      "samples": 200,
+      "v6": {
+        "macro_letter": 0.9993511277753655,
+        "micro_letter": 0.999418037685992,
+        "word": 0.9968594553345631,
+        "exact": 0.745
+      },
+      "annealing": {
+        "macro_letter": 0.9999587275872472,
+        "micro_letter": 0.9999646103998239,
+        "word": 0.9997967595272915,
+        "exact": 0.97,
+        "mean_seconds": 15.95383375099999,
+        "evaluations": 5996350
+      }
+    },
+    "5000": {
+      "samples": 200,
+      "v6": {
+        "macro_letter": 0.9999740542996158,
+        "micro_letter": 0.9999775347304427,
+        "word": 0.9998718503475014,
+        "exact": 0.955
+      },
+      "annealing": {
+        "macro_letter": 1.0,
+        "micro_letter": 1.0,
+        "word": 1.0,
+        "exact": 1.0,
+        "mean_seconds": 25.385234988999972,
+        "evaluations": 5999803
+      }
+    },
+    "10000": {
+      "samples": 100,
+      "v6": {
+        "macro_letter": 0.9999895907709068,
+        "micro_letter": 0.9999918359882699,
+        "word": 0.9999476708881957,
+        "exact": 0.97
+      },
+      "annealing": {
+        "macro_letter": 1.0,
+        "micro_letter": 1.0,
+        "word": 1.0,
+        "exact": 1.0,
+        "mean_seconds": 63.75770924300003,
+        "evaluations": 3000000
+      }
+    }
+  },
+  "session_wall_seconds": 5070.4972761,
+  "resumed_samples": 0,
+  "timing_note": "Per-method worker wall time excludes scorer initialization; parallel CPU contention affects timing."
+}

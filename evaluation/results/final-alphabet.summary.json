@@ -1,0 +1,79 @@
+{
+  "overall": {
+    "samples": 2700,
+    "before": {
+      "completeness": 0.782051282051282,
+      "known_mapping_accuracy": 0.9523256644755644,
+      "known_wrong": 809,
+      "full_key_eligible": 700,
+      "full_key_correct": 327,
+      "full_key_recovery": 0.46714285714285714
+    },
+    "after": {
+      "completeness": 0.7856980056980057,
+      "known_mapping_accuracy": 0.9564875678765361,
+      "known_wrong": 818,
+      "full_key_eligible": 700,
+      "full_key_correct": 527,
+      "full_key_recovery": 0.7528571428571429
+    },
+    "completed_samples": 213,
+    "added_correct": 233,
+    "added_wrong": 9,
+    "added_unverifiable": 14
+  },
+  "elimination": {
+    "samples": 170,
+    "before": {
+      "completeness": 0.9615384615384616,
+      "known_mapping_accuracy": 0.9615384615384616,
+      "known_wrong": 0,
+      "full_key_eligible": 170,
+      "full_key_correct": 0,
+      "full_key_recovery": 0.0
+    },
+    "after": {
+      "completeness": 1.0,
+      "known_mapping_accuracy": 1.0,
+      "known_wrong": 0,
+      "full_key_eligible": 170,
+      "full_key_correct": 170,
+      "full_key_recovery": 1.0
+    },
+    "completed_samples": 170,
+    "added_correct": 170,
+    "added_wrong": 0,
+    "added_unverifiable": 0
+  },
+  "pangram": {
+    "samples": 163,
+    "before": {
+      "completeness": 0.9230769230769231,
+      "known_mapping_accuracy": 0.9338446788111218,
+      "known_wrong": 13,
+      "full_key_eligible": 130,
+      "full_key_correct": 0,
+      "full_key_recovery": 0.0
+    },
+    "after": {
+      "completeness": 0.9433695139216611,
+      "known_mapping_accuracy": 0.9489453499520614,
+      "known_wrong": 22,
+      "full_key_eligible": 130,
+      "full_key_correct": 30,
+      "full_key_recovery": 0.23076923076923078
+    },
+    "completed_samples": 43,
+    "added_correct": 63,
+    "added_wrong": 9,
+    "added_unverifiable": 14
+  },
+  "plaintext_after": {
+    "macro_letter": 0.964302900603535,
+    "micro_letter": 0.9979287622338022,
+    "word": 0.9213231320704689,
+    "exact": 0.7225925925925926
+  },
+  "session_seconds": 571.9328540999995,
+  "note": "Synthetic probes are not independent key evidence; unknown ground truth is not counted as correct. GPU FP32 rather than cloud CPU."
+}

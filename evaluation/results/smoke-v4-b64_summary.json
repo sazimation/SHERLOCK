@@ -1,0 +1,142 @@
+{
+  "timing_note": "seconds are allocated batch processing time, not standalone passage latency",
+  "total_allocated_seconds": 10.467700199998944,
+  "overall": {
+    "samples": 20,
+    "mean_seconds": 0.5233850099999472,
+    "capped_chunks": 0,
+    "raw": {
+      "letter_accuracy": 0.9412617144784855,
+      "word_accuracy": 0.8119721801555704,
+      "exact": 0.05,
+      "micro_letter_accuracy": 0.9558145180869143
+    },
+    "statistical": {
+      "letter_accuracy": 0.9670172331257891,
+      "word_accuracy": 0.8963799789515023,
+      "exact": 0.6,
+      "micro_letter_accuracy": 0.9985736829327506
+    }
+  },
+  "by_length": {
+    "100": {
+      "samples": 4,
+      "mean_seconds": 0.02333926265764603,
+      "capped_chunks": 0,
+      "raw": {
+        "letter_accuracy": 0.9012380241383601,
+        "word_accuracy": 0.7330586080586081,
+        "exact": 0.25,
+        "micro_letter_accuracy": 0.9049586776859504
+      },
+      "statistical": {
+        "letter_accuracy": 0.8968520592260794,
+        "word_accuracy": 0.6959706959706959,
+        "exact": 0.25,
+        "micro_letter_accuracy": 0.9008264462809917
+      }
+    },
+    "250": {
+      "samples": 5,
+      "mean_seconds": 0.05610829612578527,
+      "capped_chunks": 0,
+      "raw": {
+        "letter_accuracy": 0.977321402166387,
+        "word_accuracy": 0.9134229691876751,
+        "exact": 0.0,
+        "micro_letter_accuracy": 0.9790322580645161
+      },
+      "statistical": {
+        "letter_accuracy": 0.9928571428571429,
+        "word_accuracy": 0.976,
+        "exact": 0.8,
+        "micro_letter_accuracy": 0.9951612903225806
+      }
+    },
+    "50": {
+      "samples": 1,
+      "mean_seconds": 0.02397939625170693,
+      "capped_chunks": 0,
+      "raw": {
+        "letter_accuracy": 0.8181818181818181,
+        "word_accuracy": 0.4,
+        "exact": 0.0,
+        "micro_letter_accuracy": 0.8181818181818181
+      },
+      "statistical": {
+        "letter_accuracy": 0.8181818181818181,
+        "word_accuracy": 0.4,
+        "exact": 0.0,
+        "micro_letter_accuracy": 0.8181818181818181
+      }
+    },
+    "1000": {
+      "samples": 2,
+      "mean_seconds": 0.18950890297110162,
+      "capped_chunks": 0,
+      "raw": {
+        "letter_accuracy": 0.9264008854028825,
+        "word_accuracy": 0.7575037993920972,
+        "exact": 0.0,
+        "micro_letter_accuracy": 0.929070929070929
+      },
+      "statistical": {
+        "letter_accuracy": 0.9860813704496788,
+        "word_accuracy": 0.9361702127659575,
+        "exact": 0.5,
+        "micro_letter_accuracy": 0.987012987012987
+      }
+    },
+    "2000": {
+      "samples": 2,
+      "mean_seconds": 0.41347252734321954,
+      "capped_chunks": 0,
+      "raw": {
+        "letter_accuracy": 0.9697059678046811,
+        "word_accuracy": 0.8667186571598336,
+        "exact": 0.0,
+        "micro_letter_accuracy": 0.9700243987452074
+      },
+      "statistical": {
+        "letter_accuracy": 0.9993746091307067,
+        "word_accuracy": 0.9967320261437909,
+        "exact": 0.5,
+        "micro_letter_accuracy": 0.9993028929940746
+      }
+    },
+    "5000": {
+      "samples": 2,
+      "mean_seconds": 0.8517391284347469,
+      "capped_chunks": 0,
+      "raw": {
+        "letter_accuracy": 0.9454261305492895,
+        "word_accuracy": 0.846980713477006,
+        "exact": 0.0,
+        "micro_letter_accuracy": 0.9441671288593085
+      },
+      "statistical": {
+        "letter_accuracy": 0.9997784669915817,
+        "word_accuracy": 0.9989561586638831,
+        "exact": 0.5,
+        "micro_letter_accuracy": 0.9998151229432427
+      }
+    },
+    "10000": {
+      "samples": 4,
+      "mean_seconds": 1.7900952887473978,
+      "capped_chunks": 0,
+      "raw": {
+        "letter_accuracy": 0.9581068491222027,
+        "word_accuracy": 0.8494219962201819,
+        "exact": 0.0,
+        "micro_letter_accuracy": 0.9580060555531177
+      },
+      "statistical": {
+        "letter_accuracy": 1.0,
+        "word_accuracy": 1.0,
+        "exact": 1.0,
+        "micro_letter_accuracy": 1.0
+      }
+    }
+  }
+}
